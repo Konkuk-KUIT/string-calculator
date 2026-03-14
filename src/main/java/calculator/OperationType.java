@@ -6,4 +6,27 @@ package calculator;
  * 반드시 이 클래스를 사용할 필요는 없다. 자유롭게 설계할 것.
  */
 public enum OperationType {
+    ADD("+"),
+    SUBTRACT("-"),
+    MULTIPLY("*"),
+    DIVIDE("/");
+
+    public final String operator;
+
+    OperationType(String operator) {
+        this.operator = operator;
+    }
+
+    public static OperationType selectOperator(String input) {
+        if(input.equals(ADD.operator)) return ADD;
+        if(input.equals(SUBTRACT.operator)) return SUBTRACT;
+        if(input.equals(MULTIPLY.operator)) return MULTIPLY;
+        if(input.equals(DIVIDE.operator)) return DIVIDE;
+        throw new IllegalArgumentException("지원하지 않는 연산자입니다.");
+    }
+
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }

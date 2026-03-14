@@ -1,6 +1,7 @@
 package calculator;
 
 import java.util.List;
+import java.util.Scanner;
 
 /**
  * 진입점. 흐름 조율만 담당한다.
@@ -8,12 +9,18 @@ import java.util.List;
  * 각 책임은 별도 클래스에 위임할 것.
  */
 public class StringCalculator {
+    InputParser inputParser = new InputParser();
+    CalculationHistory history = new CalculationHistory();
+    CalculateInfo calculateinfo;
 
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        calculateinfo = inputParser.checkNumber(input);
+        double result = calculateinfo.calculate();
+        history.addResult(input);
+        return result;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.viewResult();
     }
 }
