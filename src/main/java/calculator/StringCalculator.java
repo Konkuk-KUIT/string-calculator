@@ -18,20 +18,12 @@ public class StringCalculator {
         if (parsed.numbers().isEmpty()) {
             return 0;
         }
-
-        double first = parsed.numbers().get(0);
         if (parsed.numbers().size() == 1) {
-            history.add(parsed.originalInput(), first);
-            return first;
+            return recordAndReturn(parsed, parsed.numbers().get(0));
         }
-
-        double result = parsed.numbers().stream()
-            .skip(1)
-            .reduce(first, (acc, next) -> parsed.operationType().apply(acc, next));
-        double finalResult = formatResult(parsed.operationType(), result);
-        history.add(parsed.originalInput(), finalResult);
-        return finalResult;
-
+        double calculated = calculateByOperation(parsed);
+        double finalResult = formatResult(parsed.operationType(), calculated);
+        return recordAndReturn(parsed, finalResult);
     }
 
     public List<String> getHistory() {
@@ -44,5 +36,17 @@ public class StringCalculator {
         }
         BigDecimal rounded = BigDecimal.valueOf(result).setScale(1, RoundingMode.HALF_UP);
         return rounded.doubleValue();
+    }
+
+    private double calculateByOperation(InputParser.ParsedInput parsed) {
+        double first = parsed.numbers().get(0);
+        return parsed.numbers().stream()
+            .skip(1)
+            .reduce(first, (acc, next) -> parsed.operationType().apply(acc, next));
+    }
+
+    private double recordAndReturn(InputParser.ParsedInput parsed, double result) {
+        history.add(parsed.originalInput(), result);
+        return result;
     }
 }

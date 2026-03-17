@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
  */
 public class InputParser {
     public ParsedInput parse(String input) {
-        String normalized = input == null ? "" : input.trim();
+        String normalized = normalize(input);
         if (normalized.isEmpty()) {
             return new ParsedInput(OperationType.ADD, List.of(), normalized);
         }
@@ -22,17 +22,31 @@ public class InputParser {
             return new ParsedInput(header.operationType(), List.of(), normalized);
         }
 
-        String delimiterRegex = defaultDelimiterRegex();
-        if (header.customDelimiter() != null) {
-            delimiterRegex = Pattern.quote(header.customDelimiter());
-        }
+        List<Double> numbers = parseNumbers(header);
+        validateNoNegative(numbers);
+        return new ParsedInput(header.operationType(), numbers, normalized);
+    }
 
-        List<Double> numbers = Arrays.stream(header.numberSection().split(delimiterRegex))
+    private String normalize(String input) {
+        if (input == null) {
+            return "";
+        }
+        return input.trim();
+    }
+
+    private List<Double> parseNumbers(ParsedHeader header) {
+        String delimiterRegex = resolveDelimiterRegex(header.customDelimiter());
+        return Arrays.stream(header.numberSection().split(delimiterRegex))
             .map(String::trim)
             .map(this::toNumber)
             .collect(Collectors.toList());
-        validateNoNegative(numbers);
-        return new ParsedInput(header.operationType(), numbers, normalized);
+    }
+
+    private String resolveDelimiterRegex(String customDelimiter) {
+        if (customDelimiter == null) {
+            return defaultDelimiterRegex();
+        }
+        return Pattern.quote(customDelimiter);
     }
 
     private ParsedHeader parseHeader(String input) {
