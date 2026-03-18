@@ -8,12 +8,22 @@ import java.util.List;
  * 각 책임은 별도 클래스에 위임할 것.
  */
 public class StringCalculator {
+    private final InputParser inputParser = new InputParser();
+    private final CalculationHistory calculationHistory = new CalculationHistory();
 
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        if (input == null || input.isEmpty()) return 0; // 빈 문자열 혹은 null 값에 대해 0.0 반환
+        ParsedData parsedData = inputParser.parseInput(input);
+
+        double result = parsedData.numbers().stream()
+                .reduce(parsedData.operationType()::calculate)
+                .orElse(0.0);
+
+        calculationHistory.addHistory(input + " = " + result); // 연산 이력 저장
+        return result;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return calculationHistory.getHistory();
     }
 }
