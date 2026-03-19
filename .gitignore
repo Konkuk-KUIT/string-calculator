@@ -1,0 +1,10 @@
+# 빌드 결과물 무시
+build/
+out/
+
+# Gradle 내부 파일 무시
+.gradle/
+
+# IDE 설정 파일 무시 (팀 규칙에 따라 선택)
+.idea/
+*.iml
