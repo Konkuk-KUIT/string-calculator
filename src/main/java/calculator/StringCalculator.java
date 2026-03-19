@@ -14,9 +14,6 @@ public class StringCalculator {
     private CalculationHistory history = new CalculationHistory(new HashMap<>());
 
     public double calculate(String input) {
-        Double simpleResult = inputParser.simpleOperation(input);
-        if(simpleResult != null)
-            return simpleResult;
         double calculationResult = inputParser.executeCalculation(input);
         history = history.record(input, calculationResult);
         return calculationResult;

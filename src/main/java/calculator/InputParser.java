@@ -12,15 +12,11 @@ public class InputParser {
     private final InputSeparator separator = new InputSeparator();
     private OperationType operationType = OperationType.PLUS;
 
-    public Double simpleOperation(String input) {
+    public double executeCalculation(String input) {
         if(input == null || input.isEmpty())
             return 0.0;
         if(input.matches("^-?\\d+(\\.[0-9]+)?$"))
             return Double.parseDouble(input);
-        return null;
-    }
-
-    public double executeCalculation(String input) {
         double output = -1;
         input = enrollSymbol(input);
         String[] numberList = separator.extractNumbers(input);
