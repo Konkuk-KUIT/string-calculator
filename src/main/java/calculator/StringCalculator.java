@@ -9,11 +9,25 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    private CalculationHistory history = new CalculationHistory();
+    private InputParser inputParser = new InputParser();
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+
+        // 1. 파싱
+        Formula formula = inputParser.parse(input);
+
+        // 2. 계산
+        Operand result =  formula.calculate();
+
+        // 3. 이력 저장
+        history.add(String.format("%s = %s", input, result));
+
+        // 4. 결과 반환
+        return result.value();
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.getFromRecent();
     }
 }
