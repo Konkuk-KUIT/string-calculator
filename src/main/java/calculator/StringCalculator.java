@@ -1,5 +1,6 @@
 package calculator;
 
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -9,11 +10,19 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    private final InputParser inputParser = new InputParser();
+    private CalculationHistory history = new CalculationHistory(new HashMap<>());
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        Double simpleResult = inputParser.simpleOperation(input);
+        if(simpleResult != null)
+            return simpleResult;
+        double calculationResult = inputParser.executeCalculation(input);
+        history = history.record(input, calculationResult);
+        return calculationResult;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.getValues();
     }
 }
