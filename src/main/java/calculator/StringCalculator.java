@@ -1,5 +1,6 @@
 package calculator;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -9,11 +10,29 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    private CalculationHistory history = new CalculationHistory();
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        InputParser inputParser = new InputParser();
+        if (input == null || input.equals("")) {return 0;}
+        if (input.length() == 1) { return Double.parseDouble(input); }
+
+
+        //inputParser한테서 연산 , 값들을 파싱해서 들고옴
+        double[] numbers = inputParser.extractNum(input);
+        OperationType op = inputParser.extractOp(input);
+
+        //들고온 값들을 OperationType의 추상메서드에게 넘겨서 result에 담음
+        double result = Arrays.stream(numbers)
+                              .reduce((x, y) -> op.apply(x, y))
+                              .getAsDouble();
+
+        history.addHistory(input + "="+ result);
+
+        return result;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.getHistory();
     }
 }
