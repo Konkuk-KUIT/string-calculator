@@ -15,13 +15,17 @@ public class StringCalculator {
 
     public double calculate(String input) {
         InputParser.ParsedInput parsed = inputParser.parse(input);
+        // 숫자가 없는 경우 0 반환
         if (parsed.numbers().isEmpty()) {
             return 0;
         }
+        // 숫자가 하나인 경우 해당 숫자 반환
         if (parsed.numbers().size() == 1) {
             return recordAndReturn(parsed, parsed.numbers().get(0));
         }
+        // 숫자가 여러 개인 경우 계산 수행
         double calculated = calculateByOperation(parsed);
+        // 나누기 연산인 경우 결과를 소수점 첫째 자리까지 반올림
         double finalResult = formatResult(parsed.operationType(), calculated);
         return recordAndReturn(parsed, finalResult);
     }
@@ -29,7 +33,7 @@ public class StringCalculator {
     public List<String> getHistory() {
         return history.getRecentFirst();
     }
-
+    // 반올림
     private double formatResult(OperationType operationType, double result) {
         if (operationType != OperationType.DIVIDE) {
             return result;
@@ -38,6 +42,7 @@ public class StringCalculator {
         return rounded.doubleValue();
     }
 
+    // 계산 수행. stream 사용. reduce로 누적 계산. 첫 번째 숫자를 초기값으로 사용.
     private double calculateByOperation(InputParser.ParsedInput parsed) {
         double first = parsed.numbers().get(0);
         return parsed.numbers().stream()
