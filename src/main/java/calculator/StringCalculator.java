@@ -9,11 +9,20 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    private final InputParser parser = new InputParser();
+    private final Calculator calculator = new Calculator();
+    private final ResultFormatter formatter = new ResultFormatter();
+    private final CalculationHistory history = new CalculationHistory();
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        ParsedInput parsedInput = parser.parse(input);
+        double rawResult = calculator.calculate(parsedInput);
+        double result = formatter.format(rawResult);
+        history.add(input == null ? "" : input, result);
+        return result;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.getLatestFirst();
     }
 }
