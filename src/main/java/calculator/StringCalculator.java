@@ -7,13 +7,20 @@ import java.util.List;
  * 파싱, 계산, 이력 관리를 직접 구현하지 말 것.
  * 각 책임은 별도 클래스에 위임할 것.
  */
+
 public class StringCalculator {
-
+    private final InputParser parser = new InputParser();
+    private final CalculationHistory history = new CalculationHistory();
+ 
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        ParsedInput parsedInput = parser.parse(input);
+        double result = parsedInput.calculate();
+        history.record(input == null ? "" : input, result);
+        return result;
     }
-
+ 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.getAll();
     }
 }
+ 
