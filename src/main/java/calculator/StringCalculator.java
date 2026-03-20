@@ -9,11 +9,31 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    private final InputParser inputParser;
+    private final CalculationHistory calculationHistory;
+
+    public StringCalculator() {
+        this.inputParser = new InputParser();
+        this.calculationHistory = new CalculationHistory();
+    }
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        if (input == null || input.isBlank()) {
+            calculationHistory.add(input, 0);
+            return 0;
+        }
+        InputParser.ParsedInput parsedInput = inputParser.parse(input);
+        double result = parsedInput.operationType().calculate(parsedInput.numbers());
+        double rounded = roundToFirstDecimal(result);
+        calculationHistory.add(input, rounded);
+        return rounded;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return calculationHistory.getRecentFirst();
+    }
+
+    private double roundToFirstDecimal(double value) {
+        return Math.round(value * 10.0) / 10.0;
     }
 }

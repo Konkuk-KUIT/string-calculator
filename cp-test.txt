@@ -1,0 +1,2 @@
+-cp 
+build/classes/java/test;build/classes/java/main 
