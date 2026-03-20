@@ -1,0 +1,2 @@
+-cp
+build\classes\java\main
