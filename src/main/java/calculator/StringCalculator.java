@@ -1,5 +1,7 @@
 package calculator;
 
+import entity.Expression;
+
 import java.util.List;
 
 /**
@@ -9,11 +11,20 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    CalculationHistory history = new CalculationHistory();
+    InputParser parser = new InputParser();
+    Operate operate = new Operate();
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+
+        double result = operate.Operate(parser.parse(input));
+
+        history.save(input, result);
+        return result;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        List<String> allReverse = history.findAllReverse();
+        return allReverse;
     }
 }
