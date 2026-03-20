@@ -9,11 +9,24 @@ import java.util.List;
  */
 public class StringCalculator {
 
+    private final InputParser parser = new InputParser();
+    private final CalculationHistory history = new CalculationHistory();
+
     public double calculate(String input) {
-        throw new UnsupportedOperationException("구현 필요");
+        List<Double> numbers = parser.parseNumbers(input);
+        OperationType operator = parser.parseOperator(input);
+
+        double result = numbers.get(0);
+        for (int i = 1; i < numbers.size(); i++) {
+            result = operator.calculate(result, numbers.get(i));
+        }
+
+        result = Math.round(result * 10) / 10.0; // 소수점 첫째자리 처리
+        history.add(input, result);
+        return result;
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("구현 필요");
+        return history.findAll();
     }
 }
